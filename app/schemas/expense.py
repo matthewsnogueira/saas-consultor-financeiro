@@ -1,7 +1,7 @@
 from datetime import date
 from decimal import Decimal
 from typing import Optional
-from pydantic import BaseModel, model_validator
+from pydantic import BaseModel, model_validator, ConfigDict
 
 from app.models.expense import ExpenseCategory
 
@@ -48,6 +48,8 @@ class ExpenseCreate(BaseModel):
 
 
 class ExpenseResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
     id: int
     description: str
     amount: Decimal
@@ -57,9 +59,6 @@ class ExpenseResponse(BaseModel):
     subcategory: Optional[str]
     expense_date: date
     user_id: int
-
-    class Config:
-        from_attributes = True
 
 
 class SmallExpensesSummary(BaseModel):
